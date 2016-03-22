@@ -46,8 +46,11 @@ $startTime = microtime(true);
 
 // parsing code
 
-file_put_contents(__DIR__.'/time.txt', $time . "\n", FILE_APPEND);
-file_put_contents(__DIR__.'/memory.txt', $memory . "\n", FILE_APPEND);
+$time = microtime(true) - $startTime;
+$memory = memory_get_usage() - $startMemory;
+
+file_put_contents(__DIR__.'/time.txt', $time . PHP_EOL, FILE_APPEND);
+file_put_contents(__DIR__.'/memory.txt', $memory . PHP_EOL, FILE_APPEND);
 ```
 
 ### Test results
